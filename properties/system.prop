@@ -12,3 +12,18 @@ DEVICE_PROVISIONED=1
 persist.sys.fflag.override.settings_network_and_internet_v2=true
 ril.subscription.types=NV,RUIM
 telephony.lteOnCdmaDevice=1
+
+# ArrowOS-HK Hardware Description
+ro.ext.model=M1804D2SC
+ro.ext.processor=Snapdragon 660
+ro.ext.battery=3010
+ro.ext.camera.front=20
+ro.ext.camera.rear=12,20
+
+# Background Blur & Hardware Graphic Acceleration
+ro.surface_flinger.supports_background_blur=1
+ro.sf.blurs_are_expensive=1
+persist.sys.sf.disable_blurs=0
+debug.renderengine.backend=skiaglthreaded
+debug.hwui.renderer=skiagl
+ro.launcher.blur.appLaunch=true

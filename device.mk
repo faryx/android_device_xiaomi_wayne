@@ -96,8 +96,8 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl:32 \
     android.hardware.camera.provider@2.4-service \
     android.hardware.camera.provider@2.6:64 \
-    camera.sdm660 \
     libdng_sdk.vendor \
+    libpiex_shim \
     vendor.qti.hardware.camera.device@1.0:64
 
 # ConsumerIR
@@ -149,8 +149,6 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.3.vendor
 
 # Dynamic Partitions
-PRODUCT_USE_DYNAMIC_PARTITIONS := true
-PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
 
 # Fastbootd
 PRODUCT_PACKAGES += \
@@ -229,6 +227,7 @@ PRODUCT_PACKAGES += \
     init.qcom.power.rc \
     init.qcom.rc \
     init.qcom.sh \
+    init.qcom.wifi.sh \
     init.qcom.usb.rc \
     init.qcom.usb.sh \
     init.recovery.qcom.rc \

@@ -103,6 +103,22 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="allow_holding_video_call" value="true"/>
         <!-- Config to allow accept one way for video calls -->
         <boolean name="allow_one_way_accept_video_call" value="true"/>
+
+        <!-- Match CAF/MIUI LTE & WCDMA signal bar thresholds -->
+        <int name="parameters_used_for_lte_signal_bar_int" value="1" />
+        <boolean name="use_only_rsrp_for_lte_signal_bar_bool" value="true" />
+        <int-array name="lte_rsrp_thresholds_int_array" num="4">
+            <item value="-133" />
+            <item value="-125" />
+            <item value="-118" />
+            <item value="-110" />
+        </int-array>
+        <int-array name="wcdma_rscp_thresholds_int_array" num="4">
+            <item value="-120" />
+            <item value="-112" />
+            <item value="-104" />
+            <item value="-96" />
+        </int-array>
     </carrier_config>
 
     <carrier_config mcc="001" mnc="01">

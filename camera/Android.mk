@@ -21,9 +21,11 @@ MM_V4L2_DRIVER_LIST += sdm660
 MM_V4L2_DRIVER_LIST += $(TRINKET)
 
 ifneq (,$(filter $(MM_V4L2_DRIVER_LIST),$(TARGET_BOARD_PLATFORM)))
-  ifneq ($(strip $(USE_CAMERA_STUB)),true)
+  ifneq ($(strip $(TARGET_USE_PREBUILT_CAMERA)),true)
+    ifneq ($(strip $(USE_CAMERA_STUB)),true)
     ifneq ($(BUILD_TINY_ANDROID),true)
       include $(call all-subdir-makefiles)
     endif
   endif
 endif
+  endif
