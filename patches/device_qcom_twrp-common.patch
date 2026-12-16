@@ -1,0 +1,31 @@
+diff --git a/crypto/init.recovery.qcom_decrypt.rc b/crypto/init.recovery.qcom_decrypt.rc
+index 24ee866..75459ea 100644
+--- a/crypto/init.recovery.qcom_decrypt.rc
++++ b/crypto/init.recovery.qcom_decrypt.rc
+@@ -1,4 +1,3 @@
+-import /init.recovery.services.qcom_decrypt.rc
+ import /init.recovery.qcom_decrypt.fbe.rc
+ 
+ on fs
+diff --git a/crypto/system/bin/prepdecrypt.sh b/crypto/system/bin/prepdecrypt.sh
+index 93bfa57..68fddb3 100644
+--- a/crypto/system/bin/prepdecrypt.sh
++++ b/crypto/system/bin/prepdecrypt.sh
+@@ -358,7 +358,7 @@ if [ "$sdkver" -ge 26 ]; then
+ 					venpatchlevel=$(getprop ro.vendor.build.security_patch)
+ 					log_print 2 "Current Vendor Security Patch Level: $venpatchlevel"
+ 					venpatchlevel_device=$(grep -i -m 1 'ro.vendor.build.security_patch=' "$TEMPVEN/$BUILDPROP"  | cut -f2 -d'=' -s)
+-					if ! [ "$venpatchlevel" = "venpatchlevel_device" ]; then
++					if ! [ "$venpatchlevel" = "$venpatchlevel_device" ]; then
+ 						$setprop_bin "ro.vendor.build.security_patch" "$venpatchlevel_device"
+ 						sed -i "s/ro.vendor.build.security_patch=.*/ro.vendor.build.security_patch=""$venpatchlevel_device""/g" "/$DEFAULTPROP" ;
+ 						venpatchlevel_new=$(getprop ro.vendor.build.security_patch)
+diff --git a/crypto_fbe/init.recovery.qcom_decrypt.fbe.rc b/crypto_fbe/init.recovery.qcom_decrypt.fbe.rc
+index 95f35c8..aaba9f6 100644
+--- a/crypto_fbe/init.recovery.qcom_decrypt.fbe.rc
++++ b/crypto_fbe/init.recovery.qcom_decrypt.fbe.rc
+@@ -1,4 +1,3 @@
+-import /init.recovery.services.qcom_decrypt.fbe.rc
+ 
+ on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
+     install_keyring
