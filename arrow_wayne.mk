@@ -27,7 +27,8 @@ PRODUCT_CHARACTERISTICS := nosdcard
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
-BUILD_FINGERPRINT := xiaomi/wayne/wayne:8.1.0/OPM1.171019.011/V9.5.11.0.ODCCNFA:user/release-keys
 
 DEVICE_MAINTAINER := faryx
 DEVICE_MAINTAINER_LINK := https://t.me/labubuwashere
+
+-include vendor/arrow-priv/keys/keys.mk
