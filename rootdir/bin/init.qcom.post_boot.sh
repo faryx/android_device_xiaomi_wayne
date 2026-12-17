@@ -698,21 +698,21 @@ function sdm660_sched_schedutil_dcvs() {
     if [ $KernelVersionA -ge 4 ] && [ $KernelVersionB -ge 19 ]; then
         # configure governor settings for little cluster
         echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-        echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
-        echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
+        echo 500 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
+        echo 20000 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
         echo 1401600 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_freq
-        echo 0 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/pl
+        echo 1 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/pl
         echo 633600 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-        echo 902400 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/rtg_boost_freq
+        echo 1113600 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/rtg_boost_freq
 
         # configure governor settings for big cluster
         echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-        echo 0 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us
-        echo 0 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us
+        echo 500 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us
+        echo 20000 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us
         echo 1401600 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/hispeed_freq
-        echo 0 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/pl
+        echo 1 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/pl
         echo 1113600 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
-        echo 0 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/rtg_boost_freq
+        echo 1401600 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/rtg_boost_freq
     else
         # configure governor settings for little cluster
         echo "schedutil" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
@@ -731,22 +731,23 @@ function sdm660_sched_schedutil_dcvs() {
 
     #if the kernel version >=4.19,set input_boost_freq accordingly
     if [ $KernelVersionA -ge 4 ] && [ $KernelVersionB -ge 19 ]; then
-        echo "0:1401600" > /sys/devices/system/cpu/cpu_boost/input_boost_freq
-        echo 40 > /sys/devices/system/cpu/cpu_boost/input_boost_ms
+        echo "0:1401600 4:1401600" > /sys/devices/system/cpu/cpu_boost/input_boost_freq
+        echo 120 > /sys/devices/system/cpu/cpu_boost/input_boost_ms
+        echo 1 > /sys/devices/system/cpu/cpu_boost/sched_boost_on_input
     else
-        echo "0:1401600" > /sys/module/cpu_boost/parameters/input_boost_freq
-        echo 40 > /sys/module/cpu_boost/parameters/input_boost_ms
+        echo "0:1401600 4:1401600" > /sys/module/cpu_boost/parameters/input_boost_freq
+        echo 120 > /sys/module/cpu/cpu_boost/parameters/input_boost_ms
     fi
 
-    # sched_load_boost as -6 is equivalent to target load as 85. It is per cpu tunable.
-    echo -6 >  /sys/devices/system/cpu/cpu0/sched_load_boost
-    echo -6 >  /sys/devices/system/cpu/cpu1/sched_load_boost
-    echo -6 >  /sys/devices/system/cpu/cpu2/sched_load_boost
-    echo -6 >  /sys/devices/system/cpu/cpu3/sched_load_boost
-    echo -6 >  /sys/devices/system/cpu/cpu4/sched_load_boost
-    echo -6 >  /sys/devices/system/cpu/cpu5/sched_load_boost
-    echo -6 >  /sys/devices/system/cpu/cpu6/sched_load_boost
-    echo -6 >  /sys/devices/system/cpu/cpu7/sched_load_boost
+    # Neutral sched_load_boost for responsive schedutil ramp-up
+    echo 0 >  /sys/devices/system/cpu/cpu0/sched_load_boost
+    echo 0 >  /sys/devices/system/cpu/cpu1/sched_load_boost
+    echo 0 >  /sys/devices/system/cpu/cpu2/sched_load_boost
+    echo 0 >  /sys/devices/system/cpu/cpu3/sched_load_boost
+    echo 0 >  /sys/devices/system/cpu/cpu4/sched_load_boost
+    echo 0 >  /sys/devices/system/cpu/cpu5/sched_load_boost
+    echo 0 >  /sys/devices/system/cpu/cpu6/sched_load_boost
+    echo 0 >  /sys/devices/system/cpu/cpu7/sched_load_boost
     echo 85 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_load
     echo 85 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_load
 
@@ -2953,7 +2954,7 @@ case "$target" in
         case "$soc_id" in
                 "317" | "324" | "325" | "326" | "345" | "346" )
 
-            echo 2 > /sys/devices/system/cpu/cpu4/core_ctl/min_cpus
+            echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/min_cpus
             echo 60 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
             echo 30 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
             echo 100 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
@@ -2961,14 +2962,16 @@ case "$target" in
             echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 
             # Setting b.L scheduler parameters
-            echo 96 > /proc/sys/kernel/sched_upmigrate
-            echo 90 > /proc/sys/kernel/sched_downmigrate
-            echo 140 > /proc/sys/kernel/sched_group_upmigrate
-            echo 120 > /proc/sys/kernel/sched_group_downmigrate
+            echo 85 > /proc/sys/kernel/sched_upmigrate
+            echo 75 > /proc/sys/kernel/sched_downmigrate
+            echo 100 > /proc/sys/kernel/sched_group_upmigrate
+            echo 85 > /proc/sys/kernel/sched_group_downmigrate
 
-            # cpuset settings
-            echo 0-3 > /dev/cpuset/background/cpus
+            # cpuset and schedtune settings
+            echo 0-1 > /dev/cpuset/background/cpus
             echo 0-3 > /dev/cpuset/system-background/cpus
+            echo 1 > /dev/stune/top-app/schedtune.prefer_idle
+            echo 1 > /dev/stune/foreground/schedtune.prefer_idle
 
             #if the kernel version >=4.14,use the schedutil governor
             if [ $KernelVersionA -ge 4 ] && [ $KernelVersionB -ge 14 ]; then
@@ -2979,6 +2982,10 @@ case "$target" in
 
             # Set Memory parameters
             configure_memory_parameters
+            echo 0 > /proc/sys/vm/page-cluster
+            echo 128 > /sys/block/mmcblk0/queue/read_ahead_kb
+            echo 128 > /sys/block/mmcblk0/queue/nr_requests
+            echo 0 > /sys/block/mmcblk0/queue/iostats
 
             # enable LPM
             echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
