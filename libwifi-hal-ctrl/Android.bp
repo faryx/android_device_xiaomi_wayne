@@ -1,0 +1,12 @@
+cc_library_shared {
+    name: "libwifi-hal-ctrl",
+    vendor: true,
+    cflags: [
+        "-Wno-unused-parameter",
+        "-Wall",
+        "-Werror",
+    ],
+    local_include_dirs: ["."],
+    srcs: ["wifi_hal_ctrl.c"],
+    header_libs: ["libcutils_headers"],
+}
