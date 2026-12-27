@@ -1,0 +1,18 @@
+diff --git a/partitionmanager.cpp b/partitionmanager.cpp
+index 2766b4c..ba79c03 100755
+--- a/partitionmanager.cpp
++++ b/partitionmanager.cpp
+@@ -3659,7 +3659,12 @@ void TWPartitionManager::Setup_Super_Partition() {
+ }
+ 
+ bool TWPartitionManager::Get_Super_Status() {
+-	return access(Get_Super_Partition().c_str(), F_OK) == 0;
++	if (android::base::GetProperty("twrp.wayne.partition_mode", "") == "normal")
++		return false;
++	std::string superPart = Get_Super_Partition();
++	if (access(superPart.c_str(), F_OK) != 0)
++		return false;
++	return android::fs_mgr::ReadMetadata(superPart, 0) != nullptr;
+ }
+ 
+ bool TWPartitionManager::Recreate_Logs_Dir() {

@@ -1,0 +1,4 @@
+/dev/block/bootdevice/by-name/system                     /system_root          ext4    ro,barrier=1                                                                                       wait
+/dev/block/bootdevice/by-name/system                     /system_root          erofs   ro                                                                                                 wait
+/dev/block/bootdevice/by-name/vendor                     /vendor               ext4    ro,barrier=1                                                                                       wait
+/dev/block/bootdevice/by-name/vendor                     /vendor               erofs   ro                                                                                                 wait
