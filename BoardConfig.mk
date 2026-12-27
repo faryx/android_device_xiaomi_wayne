@@ -3,21 +3,26 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from wayne-common (strictly A-only: no AB_OTA_UPDATER, no BOARD_USES_RECOVERY_AS_BOOT)
+# Inherit from wayne-common (strictly A-only: no BOARD_USES_RECOVERY_AS_BOOT)
+# Android 16 QPR2 (BP4A) defaults AB_OTA_UPDATER to true when unset; force false for A-only wayne.
+AB_OTA_UPDATER := false
 include device/xiaomi/wayne-common/BoardConfigCommon.mk
 
 DEVICE_PATH := device/xiaomi/wayne
 
-# Kernel (AOSPA kernel_definitions.mk compatibility - Linux 4.19.325)
+# Kernel (Linux 4.19.325-cip137-st21-perf from kernel_xiaomi_sdm660_r16.patch + kernel_untracked_r16.tar.gz)
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_APPEND_DTB := true
 KERNEL_LLVM_SUPPORT := true
-KERNEL_DEFCONFIG := vendor/wayne_aospa_defconfig
-TARGET_KERNEL_CONFIG :=
+# Use := (not +=) to override sdm660-common/wayne-common fragments with the proven r16 merged defconfig
+TARGET_KERNEL_CONFIG := vendor/wayne_aospa_defconfig
 KERNEL_MODULES_INSTALL := vendor
 KERNEL_MODULES_OUT := $(PRODUCT_OUT)/vendor/lib/modules
 
-# SELinux: use sdm660 sepolicy-legacy-um exclusively (avoid duplicate attrs with device/qcom/sepolicy)
+# Prevent AxionOS from injecting GKI/newer ext modules (e.g. ax_dragonite) into kernel 4.19
+TARGET_SHIPS_AXION_KERNEL_MODULES := false
+
+# SELinux: keep Enforcing; use sdm660 sepolicy-legacy-um exclusively (avoid duplicate attrs with device/qcom/sepolicy)
 TARGET_EXCLUDE_QCOM_SEPOLICY := true
 
 # Recovery
